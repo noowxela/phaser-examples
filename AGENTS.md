@@ -58,3 +58,12 @@ Match an existing game’s `index.html` structure (script order, Phaser path, op
 - For GitHub PRs, the user prefers using the `gh` CLI when applicable.
 
 When in doubt, open `games/ready/first-game/` or another small game as a reference for script includes and page structure (Phaser/plugins use `../../../` from `games/ready/<name>/`).
+
+## Rules
+
+| Rule | Enforced by |
+| --- | --- |
+| Every `games/games.js` entry points at an existing `games/<name>/index.html`, and every catalog screenshot exists under `screenshots/`. | `scripts/check-gallery.mjs` in `.github/workflows/ci.yml` |
+| A game's local `<script>`/`<link>`/`<img>` references point at files that exist (`bower_components/` is exempt because it has a CDN fallback). Found `games/dummy/trick-shot/` loading a missing `js/box2d-plugin-full.js`. | `scripts/check-gallery.mjs` in `.github/workflows/ci.yml` |
+| Gallery URLs are built from `window.location.origin` + `getRepoBasePath()`, never a hardcoded `localhost:<port>` (history: "fixing localhost origin", screenshot host fixes). | `scripts/check-gallery.mjs` in `.github/workflows/ci.yml` |
+| Gallery, tab, admin-mode and game-launch changes are proven in a browser with evidence. | `.cursor/skills/verify-phaser-examples/SKILL.md` |
