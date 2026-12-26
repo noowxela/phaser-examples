@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Gallery catalog, screenshots, local references and hosts
+        run: node scripts/check-gallery.mjs
+      - name: Gallery is served from the repo root
+        run: |
+          python3 -m http.server 4410 --bind 127.0.0.1 >/tmp/server.log 2>&1 &
+          for i in $(seq 1 20); do curl -sf -o /dev/null http://127.0.0.1:4410/games/index.html && break; sleep 0.5; done
+          curl -sf http://127.0.0.1:4410/games/index.html | grep -q 'id="game-list"'
+          curl -sf -o /dev/null http://127.0.0.1:4410/games/games.js
+          curl -sf -o /dev/null http://127.0.0.1:4410/screenshots/ready/run.jpg
+          kill %1
