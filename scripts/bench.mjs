@@ -44,7 +44,8 @@ const CONFIG = {
       path: '/games/ready/jtetris/',
       ready: async p => { await p.waitForSelector('canvas', { timeout: 60000 }); },
       drive: async (p, h) => {
-        await p.click('canvas');
+        await p.mouse.click(480, 312); // PLAY on the menu
+        await p.waitForTimeout(2500);
         for (let i = 0; i < 30; i++) { await p.keyboard.press(['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'][i % 4]); await h.waitFrames(p, 6); }
       },
       visualSteps: 60,
